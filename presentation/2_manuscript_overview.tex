@@ -1,0 +1,399 @@
+% Goal: 10-minute talk summarize manuscript progress
+% Andie Creel / Started Dec 2026
+
+\documentclass[aspectratio=169]{beamer}
+\usetheme{Madrid}
+\usepackage{bookmark}
+
+% Include graphicx package for images
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, decorations.pathreplacing, positioning, fit, backgrounds}
+\usepackage{adjustbox}
+
+% tables
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{colortbl} % \rowcolor for shaded table rows
+
+% citations
+\usepackage{xcolor}
+\usepackage[authoryear]{natbib}
+\bibpunct{%
+    \textcolor{gray}{(}}{%    opening delimiter
+    \textcolor{gray}{)}}{%    closing delimiter
+  \textcolor{gray}{;}}{a}{,}{,}%        separator (gray to match citecolor), mode=a (author–year), punctuation
+\usepackage{hyperref}    % <– actually load hyperref
+\hypersetup{
+  colorlinks   = true,
+  linkcolor    = white,  % internal slide links
+  citecolor    = gray,   % author–year citations (text + gray parens)
+  urlcolor     = blue
+}
+% hyperref (2026) leaves natbib's author-year break as a no-op in beamer, which drops the ", " between author and year
+% (restored here, in gray to match citecolor)
+\makeatletter
+\AtBeginDocument{\def\hyper@natlinkbreak#1#2{\hyper@linkend\textcolor{gray}{#1}\hyper@linkstart{cite}{cite.#2}}}
+\makeatother
+\newcommand{\smallcite}[1]{\begingroup\scriptsize\citep{#1}\endgroup}
+\newcommand{\gt}{>}
+
+
+% Remove colored box from slide headers (frametitle)
+\setbeamertemplate{frametitle}{%
+    \vskip1ex
+    \color{black}\insertframetitle%
+    \vskip1ex
+}
+
+% set block colors
+\setbeamercolor{block title}{bg=gray!40, fg=black}
+\setbeamercolor{block body}{bg=gray!10, fg=black}
+
+
+% Change footer colors to a more aesthetically pleasing black, white, and gray theme
+\setbeamercolor{author in head/foot}{bg=black, fg=white}
+\setbeamercolor{title in head/foot}{bg=darkgray, fg=white}
+\setbeamercolor{date in head/foot}{bg=black, fg=white}
+\setbeamertemplate{itemize items}{-}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+\setbeamercolor{enumerate item}{fg=black}
+\setbeamercolor{enumerate subitem}{fg=black}
+
+% Customizing the footer
+\setbeamertemplate{footline}
+{
+    \leavevmode%
+    \hbox{%
+    \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+        \hspace*{1em}\usebeamerfont{author in head/foot}\insertshortauthor
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+        \usebeamerfont{title in head/foot}\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+        \hspace*{1em}\insertframenumber
+        \hspace*{1em}\usebeamerfont{date in head/foot}\insertshortdate\hspace*{1em}
+    \end{beamercolorbox}}%
+    \vskip0pt%
+}
+
+% Remove navigational buttons:
+\setbeamertemplate{navigation symbols}{}
+
+
+% Redefine the title page to remove boxes and set the title color to black
+\setbeamertemplate{title page}{
+  \vbox{}
+  \vfill
+\begin{center}
+        {\usebeamerfont{title}\color{black}\inserttitle\par}
+        \vskip1em
+        {\usebeamerfont{author}\insertauthor\par}
+        \vskip0.5em
+        {\usebeamerfont{date}\insertdate\par}
+        \vskip0.5em
+        {\usebeamerfont{institute}\insertinstitute\par}
+\end{center}
+  \vfill
+}
+
+% Information to be included in the title page
+\title[Manuscript Overview]{A Conceptual Framework of Valuing Urban Ecosystem Services for Decision-Making}
+%\subtitle{}
+\author[Andie M. Creel]{Andie M. Creel}
+\date[December 2026]{December 7 2026} 
+%\institute{Urban Ecosystem Services Workshop - Yale/Gund/NatCap } 
+
+\begin{document}
+
+% --------- Title Page -----------
+\usebackgroundtemplate{
+    \tikz\node[opacity=0.4] {
+        \includegraphics[width=\paperwidth,height=\paperheight]{photos/new_haven_sun_trees.jpg}
+    };
+}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+
+% --------- Roadmap -----------
+\usebackgroundtemplate{}
+
+\begin{frame}{Where the Manuscript Stands}
+    \small
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{.50\textwidth} >{\raggedright\arraybackslash}p{.38\textwidth}}
+        \toprule
+        \textbf{Section} & \textbf{Status} \\
+        \midrule
+        1. Why study ecosystem services in urbanizing places & Outline bullets \\
+        2. What is unique about urban/urbanizing areas & Outline bullets, draft Table 1 \\
+        \rowcolor{gray!15}
+        3. The state of valuing urban ecosystem services & Draft prose \\
+        \rowcolor{gray!15}
+        4. What is missing from current frameworks & Draft prose \\
+        5. Conceptual framework & Outline bullets, draft Figure 1 \\
+        6. Theoretical application of the framework & Outline bullets \\
+        7. Going forward & Outline bullets \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{.5cm}
+    \raggedright
+    \begin{itemize}
+        \item Today: a quick pass through Sections 1--4, then most of the time on the framework (Section 5)
+        \item Taylor commented on the draft last week. His comments are marked as we go
+    \end{itemize}
+\end{frame}
+
+% --------- Sections 1 and 2 -----------
+\usebackgroundtemplate{}
+
+\begin{frame}{Motivation and Background}
+    \small
+    \begin{itemize}
+        \item \textbf{Why cities, and why now (Section 1)}
+        \begin{itemize}
+            \item Sheer number of people in urban areas and the rapid pace of urbanization
+            \item Climate change has unique dynamics in cities
+            \item Essentially all land and water in a city is managed by people
+            \item Many decision-makers, not one. Each considers a subset of the benefits, and the one who benefits may not control the asset
+        \end{itemize}
+        \item \textbf{What is unique about urban areas (Section 2, draft Table 1)}
+        \begin{itemize}
+            \item Many people benefit, and they are close by
+            \item Natural assets nearly always compete with other land uses for the same ground
+            \item Natural assets are built and maintained, which requires financing
+            \item Many decision-makers on small parcels (city, businesses, insurers, non-profits, homeowners)
+        \end{itemize}
+        \item \textbf{Taylor's additions}
+        \begin{itemize}
+            \item Cities are increasingly where most people get most of their nature exposure
+            \item People of very different incomes and backgrounds live close together, often segregated within the same city $\Rightarrow$ add socioeconomic diversity and gradients 
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% --------- Sections 3  -----------
+\usebackgroundtemplate{}
+
+\begin{frame}{Section 3: State of Valuing Ecosystem Services}
+    \begin{itemize}
+        \item Sections 3 and 4 are most similar to the informal review I prepared for the workshop
+        \item \textbf{No shared definition:} half of $>$300 reviewed papers never define ``ecosystem service'' \smallcite{tanConceptualFrameworkUntangle2020}
+        \begin{itemize}
+            \item Canonical papers disagree on whether the service is the asset, the function, or the benefit \smallcite{boydWhatAreEcosystem2007,haines-youngLinksBiodiversityEcosystem2010}
+            \item So we use three terms: natural asset $\rightarrow$ ecosystem function $\rightarrow$ benefit
+        \end{itemize}
+        \item \textbf{Most studies stop before the benefit:} 59\% of assessments measure only the asset and/or its function \smallcite{veerkampReviewStudiesAssessing2021}
+        \begin{itemize}
+            \item Draft says: confusion about what counts as a benefit or a service
+            \item Taylor: natural scientists stop where their expertise stops, and different groups value the same service differently
+        \end{itemize}
+        \item \textbf{When benefits are estimated, they are large but scattered:} \$5--\$402 per tree per year \smallcite{keelerSocialecologicalTechnologicalFactors2019}
+    \end{itemize}
+\end{frame}
+
+% --------- Sections 4  -----------
+\usebackgroundtemplate{}
+
+\begin{frame}{Section 4: What is missing from current frameworks}
+    \begin{itemize}
+        \item Existing frameworks (and natural capital accounting) already put people inside the system \smallcite{millenniumecosystemassessmentEcosystemsHumanWellbeing2005,ostromGeneralFrameworkAnalyzing2009,haines-youngLinksBiodiversityEcosystem2010,diazIPBESConceptualFramework2015,keelerSocialecologicalTechnologicalFactors2019,tanConceptualFrameworkUntangle2020,mcphearsonGlobalSynthesisRegional2025}
+        \item None is organized around the decision-maker. Three things are left unsaid:
+        \begin{enumerate}
+            \item \textbf{Who decides.} ``Society'' does not plant trees. A parks department, a business improvement district, or a homeowner does
+            \item \textbf{What they are managing for (objective).} A municipal budget, profit, or a mission
+            \item \textbf{What information would change their plan.} The benefit of a change in the asset, compared with doing nothing (not the total value of what exists)
+        \end{enumerate}
+        \item Closest precedent: start from a ``use context'' \smallcite{polaskySettingBarStandards2015}
+        \begin{itemize}
+            \item They set standards for information. They do not offer a conceptual framework, and city decision-makers are not their focus
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% --------- Section 5: Conceptual Framework  -----------
+\usebackgroundtemplate{}
+
+% Figure 1, laid out wider for a 16:9 slide. Same boxes and text as figures/conceptual_framework_decision_draft.tex
+% (except two benefit labels shortened to fit on one line). An edit here does not carry to the manuscript or the standalone figure.
+\begin{frame}{Conceptual Framework: organized around the decision, not the ecosystem}
+    \centering
+    \begin{adjustbox}{max width=\textwidth, max totalheight=.8\textheight}
+    \begin{tikzpicture}[
+      font=\normalsize,
+      head/.style={draw, fill=gray!20, text width=6cm, minimum height=1.6cm, align=center},
+      small/.style={draw, fill=white, text width=6cm, minimum height=0.65cm, align=center},
+      grp/.style={draw, fill=gray!20, inner sep=6pt},
+      arr/.style={-{Stealth[length=2.5mm]}, thick},
+      lab/.style={align=center}
+    ]
+      % ---------------- Top row: how nature produces value ----------------
+      \node[head] (a) at (0,0)  {\textbf{Natural asset}\\[2pt]{\small\itshape A stock, in its own units}};
+      \node[head] (s) at (9,0)  {\textbf{Ecosystem function}\\[2pt]{\small\itshape What the asset does or provides}};
+      \node[head] (b) at (18,0) {\textbf{Benefits/Costs}\\[2pt]{\small\itshape Value to people, ideally in dollars}};
+      \draw[arr] (a) -- (s);
+      \draw[arr] (s) -- (b);
+      \draw[decorate, decoration={brace, amplitude=6pt}, thick]
+        ([yshift=0.2cm]a.north west) -- ([yshift=0.2cm]s.north east) node[midway, above=7pt] {Most urban studies measure these};
+      \draw[decorate, decoration={brace, amplitude=6pt}, thick]
+        ([yshift=0.2cm]b.north west) -- ([yshift=0.2cm]b.north east) node[midway, above=7pt] {Rarely measured in dollars};
+
+      % ---------------- Bottom right: measured benefits ----------------
+      \visible<2->{
+      \node[small] (b1) at (18,-4.9) {Budget savings, residents' well-being};
+      \node[small] (b2) at (18,-5.7) {Revenue, energy costs};
+      \node[small] (b3) at (18,-6.5) {Avoided claims};
+      \node[small] (b4) at (18,-7.3) {Benefits to people per dollar spent};
+      \node[small] (b5) at (18,-8.1) {Property value, comfort};
+      \node[font=\normalsize\bfseries, align=center, text width=6cm] (bt) at (18,-3.5) {Measured benefits\\[1pt]{\small\mdseries\itshape In a unit the decision-maker can weigh against other obligations}};
+      \begin{scope}[on background layer]
+        \node[grp, fit=(bt)(b1)(b5)] (bg) {};
+      \end{scope}
+      \draw[arr] (b.south) -- (bg.north) node[midway, right=4pt, lab, text width=3.6cm, align=left] {\textbf{Valuation}\\closes the loop};
+      }
+
+      % ---------------- Bottom left: decision-makers ----------------
+      \visible<3->{
+      \node[small] (d1) at (0,-4.9) {City government};
+      \node[small] (d2) at (0,-5.7) {Business};
+      \node[small] (d3) at (0,-6.5) {Insurer};
+      \node[small] (d4) at (0,-7.3) {Non-profit};
+      \node[small] (d5) at (0,-8.1) {Homeowner};
+      \node[font=\normalsize\bfseries, align=center, text width=6cm] (dt) at (0,-3.5) {Decision-makers\\[1pt]{\small\mdseries\itshape Each has its own budget and its own objective}};
+      \begin{scope}[on background layer]
+        \node[grp, fit=(dt)(d1)(d5)] (dg) {};
+      \end{scope}
+      \foreach \i in {1,...,5} { \draw[arr] (b\i.west) -- (d\i.east); }
+      \node[lab, text width=8cm, anchor=south] at (9,-4.7) {Each decision-maker considers a different element of the benefits. Rarely is a single decision-maker influenced by each element.};
+      \draw[arr] (dg.north) -- (a.south) node[midway, right=4pt, lab, text width=8.5cm, align=left] {\textbf{Decision}\\Build, restore, conserve, or remove natural assets, compared with the cost of doing nothing};
+      }
+
+      % ---------------- The broken loop ----------------
+      \visible<4->{
+      \node[small, dashed, minimum height=1.1cm] (b6) at (18,-9.9) {\textbf{Unmeasured benefits}\\(e.g., mental health, social cohesion)};
+      \draw[arr, dashed] (b.east) -- ++(0.9,0) |- (b6.east);
+      \node[small, dashed, text width=13cm, align=center, minimum height=1.1cm, anchor=east] (lb) at (13.6,-9.9) {\textbf{The loop is broken}\\A benefit that is not measured does not influence a decision-maker's\\management of the natural assets providing that benefit.};
+      \draw[arr, dashed] (b6.west) -- (lb.east);
+      }
+    \end{tikzpicture}
+    \end{adjustbox}
+\end{frame}
+
+% Example run through the figure (Taylor's suggestion). DRAFT: Andie to check each cell.
+\begin{frame}{An example through the framework: street trees and heat (Section 6?)}
+    \small
+    Natural asset: street trees \quad$\rightarrow$\quad Function: cooling \quad$\rightarrow$\quad Benefit: depends on who you ask
+
+    \vspace{.1cm}
+    \centering
+    \footnotesize
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{.24\textwidth} >{\raggedright\arraybackslash}p{.25\textwidth} >{\raggedright\arraybackslash}p{.42\textwidth}}
+        \toprule
+        \textbf{Decision-maker} & \textbf{Benefit they consider} & \textbf{What has been measured} \\
+        \midrule
+        Homeowner plants trees in yard & Property value, comfort & 1 pct.\ point more tree cover raises property values 1.13\% in Toronto \smallcite{hanCoolCitiesValue2026}; Phoenix households would pay \$72/month for 1~°F cooler \smallcite{klaiberItLessHot2017} \\
+        \rowcolor{gray!15}
+        City government plants trees along sidewalks & Budget savings, residents' well-being, also property value (tax base) & Tree cover in 97 U.S. cities avoids $\approx$296 heat deaths/year, worth \$1.0--\$2.4B \smallcite{mcdonaldValueUSUrban2020}. A total, not the benefit of the next 500 trees \\
+        Business co-finances tree planting & Revenue, energy costs & Storefront revenue on hot days \smallcite{creelValueNatureBasedAdaptation2026} \\
+        \rowcolor{gray!15}
+        Insurer co-finances tree planting & Avoided claims & Health impacts of heat  \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{.1cm}
+    \raggedright
+
+\end{frame}
+
+% --------- Sections 6 and 7 -----------
+\usebackgroundtemplate{}
+
+\begin{frame}{Applying the Framework and Going Forward}
+    \begin{itemize}
+        \item \textbf{Section 6?:} apply the figure to a few places (Accra, New Haven, New York, Burlington)
+        \begin{itemize}
+            \item For each place, pick one natural asset and ask the same questions: who can change the stock, what are they managing for, which benefits do they see, what is the cost of doing nothing, and where is the loop broken
+            \item Compare with older frameworks to show how the insights differ
+            \item Concern: without a solid example, a reviewer could say this is just benefit-cost analysis
+            \item Taylor: specific illustrations will be important, but a theoretical comparison makes it too easy to stack the deck
+        \end{itemize}
+        \item \textbf{Section 7:} what it takes to put the framework to work
+        \begin{itemize}
+            \item Which natural assets are already well mapped, and which functions are we already certain about
+            \item Which benefits do we think are large to some decision-maker, and how would we measure them
+            \item Ask the decision-makers directly what they manage for and what number would change their decision
+            \item Which arrows in the figure are we working on, and which are important but not our focus
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% --------- Discussion -----------
+\usebackgroundtemplate{
+    \tikz\node[opacity=0.1] {
+        \includegraphics[width=\paperwidth,height=\paperheight]{photos/new_haven_sun_trees.jpg}
+    };
+}
+
+\begin{frame}{Where We Want Your Feedback}
+    \small
+    \begin{enumerate}
+        \item \textbf{Conceptual framework?} Feedback on phrase "valuation closes the loop"
+
+        \item \textbf{What specific gaps are we filling?}
+        \item \textbf{Section 6:} Should we use specific place to illustrate concept? Should we use something heat and green space as example?
+    \end{enumerate}
+\end{frame}
+
+% --------- Side project: social cohesion -----------
+\usebackgroundtemplate{}
+
+% From Andie's notes for the social cohesion meeting. Chetty et al. and Massenkoff and Wilmers are typed as plain text
+% because neither is in references.bib yet.
+\begin{frame}{Side Project: Do Green and Blue Spaces Build Social Cohesion?}
+    \footnotesize
+    With Bri and Rachelle. Social cohesion is an ``unmeasured benefit'' in Figure 1
+    \begin{itemize}
+        \item \textbf{Question:} what do we need to model the impact of green and blue space on social cohesion? / How is social cohesion defined across fields, and how many papers has connected it to green and blue space?
+        \begin{itemize}
+            \item Skate parks and sports fields may do more than ``nature parks'' or trails
+        \end{itemize}
+        \item \textbf{Measuring social cohesion:} Find definitions already in the literature
+        \begin{itemize}
+            \item Economic connectedness, with data by ZIP code, county, and school {\scriptsize\textcolor{gray}{(Chetty et al., 2022)}}
+            \item Cross-class encounters: chain restaurants create more than parks or libraries {\scriptsize\textcolor{gray}{(Massenkoff and Wilmers, 2025)}}. Did they treat all parks the same?
+            \item Also weak ties, and how long people stay in one place
+        \end{itemize}
+        \item \textbf{Access and amenities are the mediator:} Of those that connect to green and blue spaces, how are various amenities dealt with? (Trail is very different than soccer field)
+        \begin{itemize}
+            \item Possible data: PAD-US for types of outdoor space, OpenStreetMap for park amenities
+        \end{itemize}
+        \item \textbf{Next step:} a cross-discipline review (sociology, urban planning, psychology, cultural ecosystem services)
+        \begin{itemize}
+            \item How is social cohesion defined across fields, and how much of that work connects it to green and blue space?
+            \item Has anyone already done this? Send us leading papers!
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% ---- References ----
+\usebackgroundtemplate{}
+
+
+\begin{frame}[allowframebreaks]{References}
+    \tiny  % Makes text much smaller; alternatively use \scriptsize or \footnotesize
+    \bibliographystyle{abbrvnat}
+    \bibliography{../references}
+
+\end{frame}
+
+
+\end{document}
